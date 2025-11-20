@@ -12,6 +12,18 @@ export async function getActivities() {
   }
 }
 
+/** Fetches a single activity by ID from the API */
+export async function getActivity(id) {
+  try {
+    const response = await fetch(API + "/activities/" + id);
+    const result = await response.json();
+    return result;
+  } catch (e) {
+    console.error("Error fetching activity:", e);
+    return null;
+  }
+}
+
 /**
  * Sends a new activity to the API to be created.
  * A valid token is required.

@@ -21,4 +21,17 @@ createRoot(document.getElementById("root")).render(
 //BrowserRouter turns your app into a multi-page application without actually reloading the page.
 //When the URL changes, React Router changes the component shown.
 
+//Why wrap the whole app?
+//Routing must see everything, including:
+//Navigation bar
+//Pages
+//AuthProvider
+//All nested routes
+
+//Why we removed PageContext?
+//Because
+//PageContext was a fake router
+//React Router is a real router
+//Routes change the screen automatically
+
 //

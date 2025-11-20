@@ -1,42 +1,16 @@
-import { useState } from "react";
-import { deleteActivity } from "../api/activities";
-import { useAuth } from "../auth/AuthContext";
+import { Link } from "react-router-dom";
 
-export default function ActivityList({ activities, syncActivities }) {
+export default function ActivityList({ activities }) {
   return (
     <ul>
       {activities.map((activity) => (
-        <ActivityListItem
-          key={activity.id}
-          activity={activity}
-          syncActivities={syncActivities}
-        />
+        <li key={activity.id}>
+          {/* Each activity name links to its own detail page */}
+          <Link to={`/activities/${activity.id}`}>{activity.name}</Link>
+        </li>
       ))}
     </ul>
   );
 }
 
-function ActivityListItem({ activity, syncActivities }) {
-  const { token } = useAuth();
-
-  const [error, setError] = useState(null);
-
-  const tryDelete = async () => {
-    setError(null);
-
-    try {
-      await deleteActivity(token, activity.id);
-      syncActivities();
-    } catch (e) {
-      setError(e.message);
-    }
-  };
-
-  return (
-    <li>
-      <p>{activity.name}</p>
-      {token && <button onClick={tryDelete}>Delete</button>}
-      {error && <p role="alert">{error}</p>}
-    </li>
-  );
-}
+//Now, this file’s only job is to list clickable activities that lead to a new route (like /activities/3).
